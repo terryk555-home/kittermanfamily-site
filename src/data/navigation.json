@@ -1,0 +1,8 @@
+{
+  "links": [
+    { "label": "Home", "url": "/" },
+    { "label": "Books", "url": "/books" },
+    { "label": "Family", "url": "/family" },
+    { "label": "Beliefs", "url": "/beliefs" }
+  ]
+}

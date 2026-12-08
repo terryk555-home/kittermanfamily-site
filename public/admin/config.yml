@@ -1,0 +1,35 @@
+backend:
+  name: github
+  repo: terryk555-home/kittermanfamily-site
+  branch: main
+  auth_type: additions
+  base_url: https://sveltia-cms-additions.terryk555-ac4.workers.dev
+
+media_folder: "public/images"
+public_folder: "/images"
+
+collections:
+  - name: "blog"
+    label: "Blog Posts"
+    folder: "src/content/blog"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Publish Date", name: "pubDate", widget: "datetime" }
+      - { label: "Description", name: "description", widget: "text", required: false }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "settings"
+    label: "Site Settings"
+    files:
+      - name: "navigation"
+        label: "Navigation Menu"
+        file: "src/data/navigation.json"
+        fields:
+          - label: "Menu Links"
+            name: "links"
+            widget: "list"
+            fields:
+              - { label: "Label", name: "label", widget: "string" }
+              - { label: "URL", name: "url", widget: "string" }
