@@ -9,15 +9,26 @@ media_folder: "public/images"
 public_folder: "/images"
 
 collections:
-  - name: "blog"
+  - name: "posts"
     label: "Blog Posts"
-    folder: "src/content/blog"
+    folder: "src/content/posts"
     create: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     fields:
       - { label: "Title", name: "title", widget: "string" }
-      - { label: "Publish Date", name: "pubDate", widget: "datetime" }
+      - { label: "Published Date", name: "published", widget: "datetime", format: "YYYY-MM-DD" }
       - { label: "Description", name: "description", widget: "text", required: false }
+      - { label: "Cover Image", name: "image", widget: "image", required: false }
+      - { label: "Category", name: "category", widget: "string", default: "Family", required: false }
+      - { label: "Tags", name: "tags", widget: "list", default: ["Family"], required: false }
+      - { label: "Draft", name: "draft", widget: "boolean", default: false }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "spec"
+    label: "Pages (About)"
+    folder: "src/content/spec"
+    create: false
+    fields:
       - { label: "Body", name: "body", widget: "markdown" }
 
   - name: "settings"
@@ -31,5 +42,6 @@ collections:
             name: "links"
             widget: "list"
             fields:
-              - { label: "Label", name: "label", widget: "string" }
+              - { label: "Name", name: "name", widget: "string" }
               - { label: "URL", name: "url", widget: "string" }
+              - { label: "External Link", name: "external", widget: "boolean", default: false }
