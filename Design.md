@@ -29,7 +29,7 @@ Update `src/data/navigation.json` and `src/components/Navbar.astro` (plus the mo
   1. **Cover Image**
   2. **Title**
   3. **Brief Description**
-  4. **Up to 2 Purchase / Reading Links** (e.g., Button 1: "Read on Kindle" + URL; Optional Button 2: "Read on Inkitt" or custom platform label + URL).
+  4. **Up to 3 Purchase / Reading Links** (e.g., Button 1: "Read on Kindle" + URL; Optional Button 2: "Read on Inkitt" or custom platform label + URL).
 
 ### Author Details Pages (`/rachael/details/` and `/terry/details/`)
 - **Layout:** Bio/author details page rendered from Markdown (`src/content/spec/rachael-details.md` and `src/content/spec/terry-details.md`) so each author can edit their own bio and details in Sveltia CMS.
