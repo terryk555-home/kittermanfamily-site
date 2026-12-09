@@ -1,7 +1,10 @@
 # About
-This is the demo site for [Fuwari](https://github.com/saicaca/fuwari).
 
-::github{repo="saicaca/fuwari"}
+This is a page for the Kitterman family of Saratoga Springs, Utah
+
+any issues please contact us
+
+Terrence Kitterman
 
 > ### Sources of images used in this site
 > - [Unsplash](https://unsplash.com/)
