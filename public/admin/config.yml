@@ -10,7 +10,7 @@ public_folder: "/images"
 
 collections:
   - name: "posts"
-    label: "Blog Posts"
+    label: "Family Happenings (Blog)"
     folder: "src/content/posts"
     create: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
@@ -19,17 +19,81 @@ collections:
       - { label: "Published Date", name: "published", widget: "datetime", format: "YYYY-MM-DD" }
       - { label: "Description", name: "description", widget: "text", required: false }
       - { label: "Cover Image", name: "image", widget: "image", required: false }
-      - { label: "Category", name: "category", widget: "string", default: "Family", required: false }
+      - { label: "Category", name: "category", widget: "string", default: "Family Happenings", required: false }
       - { label: "Tags", name: "tags", widget: "list", default: ["Family"], required: false }
       - { label: "Draft", name: "draft", widget: "boolean", default: false }
       - { label: "Body", name: "body", widget: "markdown" }
 
-  - name: "spec"
-    label: "Pages (About)"
-    folder: "src/content/spec"
-    create: false
-    fields:
-      - { label: "Body", name: "body", widget: "markdown" }
+  - name: "pages"
+    label: "Pages"
+    files:
+      - name: "rachael-details"
+        label: "Rachael — Details"
+        file: "src/content/spec/rachael-details.md"
+        fields:
+          - { label: "Background Image (Optional)", name: "backgroundImage", widget: "image", required: false }
+          - { label: "Body", name: "body", widget: "markdown" }
+      - name: "terry-details"
+        label: "Terry — Details"
+        file: "src/content/spec/terry-details.md"
+        fields:
+          - { label: "Background Image (Optional)", name: "backgroundImage", widget: "image", required: false }
+          - { label: "Body", name: "body", widget: "markdown" }
+      - name: "kids"
+        label: "Kids Section"
+        file: "src/content/spec/kids.md"
+        fields:
+          - { label: "Background Image (Optional)", name: "backgroundImage", widget: "image", required: false }
+          - { label: "Body", name: "body", widget: "markdown" }
+      - name: "about"
+        label: "About Page"
+        file: "src/content/spec/about.md"
+        fields:
+          - { label: "Background Image (Optional)", name: "backgroundImage", widget: "image", required: false }
+          - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "books"
+    label: "Books Catalog"
+    files:
+      - name: "rachael-books"
+        label: "Rachael's Books"
+        file: "src/data/rachael-books.json"
+        fields:
+          - { label: "Background Image (Optional)", name: "backgroundImage", widget: "image", required: false }
+          - label: "Books"
+            name: "books"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Cover Image", name: "cover", widget: "image" }
+              - { label: "Brief Description", name: "description", widget: "text" }
+              - label: "Platform Links (Up to 3)"
+                name: "links"
+                widget: "list"
+                max: 3
+                fields:
+                  - { label: "Platform / Format Label", name: "platformLabel", widget: "string", hint: "e.g., Read on Kindle, Inkitt, Audiobook, Watch Video, Publisher" }
+                  - { label: "URL", name: "url", widget: "string" }
+
+      - name: "terry-books"
+        label: "Terry's Books"
+        file: "src/data/terry-books.json"
+        fields:
+          - { label: "Background Image (Optional)", name: "backgroundImage", widget: "image", required: false }
+          - label: "Books"
+            name: "books"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Cover Image", name: "cover", widget: "image" }
+              - { label: "Brief Description", name: "description", widget: "text" }
+              - label: "Platform Links (Up to 3)"
+                name: "links"
+                widget: "list"
+                max: 3
+                fields:
+                  - { label: "Platform / Format Label", name: "platformLabel", widget: "string", hint: "e.g., Kindle Ebook, Amazon Paperback, Audible" }
+                  - { label: "URL", name: "url", widget: "string" }
 
   - name: "settings"
     label: "Site Settings"
@@ -43,5 +107,12 @@ collections:
             widget: "list"
             fields:
               - { label: "Name", name: "name", widget: "string" }
-              - { label: "URL", name: "url", widget: "string" }
+              - { label: "URL (Leave blank if dropdown)", name: "url", widget: "string", required: false }
               - { label: "External Link", name: "external", widget: "boolean", default: false }
+              - label: "Dropdown Items (Optional)"
+                name: "children"
+                widget: "list"
+                required: false
+                fields:
+                  - { label: "Name", name: "name", widget: "string" }
+                  - { label: "URL", name: "url", widget: "string" }
