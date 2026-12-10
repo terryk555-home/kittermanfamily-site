@@ -50,21 +50,21 @@ export const profileConfig: ProfileConfig = {
 	bio: "Personal website for the Kitterman family: Terry Kitterman, Rachael Kitterman, Ashley Ivie, Lashaun Ivie, Aurora Kitterman, Emma Kitterman, Timmy Kitterman.",
 	links: [
 		{
-			name: "Twitter",
-			icon: "fa6-brands:twitter", // Visit https://icones.js.org/ for icon codes
+			name: "Facebook",
+			icon: "fa6-brands:facebook", // Visit https://icones.js.org/ for icon codes
 			// You will need to install the corresponding icon set if it's not already included
 			// `pnpm add @iconify-json/<icon-set-name>`
-			url: "https://twitter.com",
+			url: "https://facebook.com",
 		},
 		{
-			name: "Steam",
-			icon: "fa6-brands:steam",
-			url: "https://store.steampowered.com",
+			name: "Kindle",
+			icon: "fa6-brands:amazon",
+			url: "https://www.amazon.com",
 		},
 		{
-			name: "GitHub",
-			icon: "fa6-brands:github",
-			url: "https://github.com/saicaca/fuwari",
+			name: "Inkitt",
+			icon: "fa6-solid:book-open",
+			url: "https://www.inkitt.com",
 		},
 	],
 };
