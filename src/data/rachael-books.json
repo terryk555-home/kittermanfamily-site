@@ -1,20 +1,20 @@
 {
-	"backgroundImage": "",
-	"books": [
-		{
-			"title": "Sample Book Title (Replace in Admin)",
-			"cover": "",
-			"description": "Add Rachael's book description, cover image, and up to 3 reading or purchase links from the /admin Books Catalog.",
-			"links": [
-				{
-					"platformLabel": "Read on Kindle",
-					"url": "https://www.amazon.com/"
-				},
-				{
-					"platformLabel": "Read on Inkitt",
-					"url": "https://www.inkitt.com/"
-				}
-			]
-		}
-	]
+  "backgroundImage": "/images/Gemini_Generated_Image_uknxmuknxmuknxmu.jpg",
+  "books": [
+    {
+      "title": "Beyond the Forbidden Door",
+      "cover": "/images/Fantasy Character Scene Poster_20261124_155509_0000.png",
+      "description": "Some doors are locked for a reason. When grieving heir Ryan Hutton opens a forbidden door in his late grandfather’s mansion, he is swept into a fairy-tale world where magic is real and treachery wears a crown. There, he meets Amira—a princess stripped of her magic and cast out by a king poisoned by his new wife’s dark whispers. Ryan wants to help her reclaim her life. To save the world and expose the truth behind her mother's death, Amira has to trust in Ryan so they can break the curse before the kingdom burns.dd Rachael's book description, cover image, and up to 3 reading or purchase links from the /admin Books Catalog.",
+      "links": [
+        {
+          "platformLabel": "Read on Inkitt",
+          "url": "https://www.inkitt.com/stories/1959686"
+        },
+        {
+          "platformLabel": "Read on Inkitt",
+          "url": "https://www.inkitt.com/"
+        }
+      ]
+    }
+  ]
 }
