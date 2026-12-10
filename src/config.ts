@@ -63,7 +63,7 @@ export const profileConfig: ProfileConfig = {
 		},
 		{
 			name: "Inkitt",
-			icon: "inkitt",
+			icon: "Inkitt",
 			url: "https://www.inkitt.com",
 		},
 	],
