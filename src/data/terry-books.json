@@ -1,20 +1,16 @@
 {
-	"backgroundImage": "",
-	"books": [
-		{
-			"title": "Sample Book Title (Replace in Admin)",
-			"cover": "",
-			"description": "Add Terry's book description, cover image, and up to 3 reading or purchase links from the /admin Books Catalog.",
-			"links": [
-				{
-					"platformLabel": "Kindle Ebook",
-					"url": "https://www.amazon.com/"
-				},
-				{
-					"platformLabel": "Amazon Paperback",
-					"url": "https://www.amazon.com/"
-				}
-			]
-		}
-	]
+  "backgroundImage": "/images/1000001848.png",
+  "books": [
+    {
+      "title": "The Lentz Horizon",
+      "cover": "/images/1000001749.jpg",
+      "description": "Add Terry's book description, cover image, and up to 3 reading or purchase links from the /admin Books Catalog.",
+      "links": [
+        {
+          "platformLabel": "Inkitt",
+          "url": "https://www.inkitt.com/stories/1735279"
+        }
+      ]
+    }
+  ]
 }
