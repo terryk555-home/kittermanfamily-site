@@ -1,0 +1,20 @@
+---
+import BooksGrid from "@components/BooksGrid.astro";
+import terryBooks from "@/data/terry-books.json";
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import type { BooksData } from "@/types/config";
+
+const data = terryBooks as BooksData;
+const backgroundImage = data.backgroundImage?.trim() || undefined;
+---
+<MainGridLayout
+	title="Terry's Books"
+	description="Books and publications by Terry Kitterman"
+	backgroundImage={backgroundImage}
+>
+	<BooksGrid
+		title="Terry's Books"
+		subtitle="Books and publications by Terry Kitterman."
+		books={data.books || []}
+	/>
+</MainGridLayout>

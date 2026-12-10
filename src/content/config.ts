@@ -20,7 +20,9 @@ const postsCollection = defineCollection({
 	}),
 });
 const specCollection = defineCollection({
-	schema: z.object({}),
+	schema: z.object({
+		backgroundImage: z.string().optional().nullable().default(""),
+	}),
 });
 export const collections = {
 	posts: postsCollection,

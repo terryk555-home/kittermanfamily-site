@@ -18,6 +18,7 @@ import Layout from "./Layout.astro";
 interface Props {
 	title?: string;
 	banner?: string;
+	backgroundImage?: string;
 	description?: string;
 	lang?: string;
 	setOGTypeArticle?: boolean;
@@ -27,11 +28,38 @@ interface Props {
 const {
 	title,
 	banner,
+	backgroundImage,
 	description,
 	lang,
 	setOGTypeArticle,
 	headings = [],
 } = Astro.props;
+
+let resolvedBgData = "";
+if (typeof backgroundImage === "string" && backgroundImage.trim() !== "") {
+	const trimmedBg = backgroundImage.trim();
+	if (
+		trimmedBg.startsWith("http://") ||
+		trimmedBg.startsWith("https://") ||
+		trimmedBg.startsWith("data:")
+	) {
+		resolvedBgData = trimmedBg;
+	} else if (trimmedBg.startsWith("/")) {
+		resolvedBgData = `${import.meta.env.BASE_URL.replace(/\/$/, "")}${trimmedBg}`;
+	} else {
+		const files = import.meta.glob<ImageMetadata>("../**", {
+			import: "default",
+		});
+		const normalizedKey = `../${trimmedBg.replace(/^\/+/, "")}`;
+		const loader = files[normalizedKey];
+		if (loader) {
+			const loaded = await loader();
+			resolvedBgData = loaded.src;
+		} else {
+			resolvedBgData = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${trimmedBg}`;
+		}
+	}
+}
 const hasBannerCredit =
 	siteConfig.banner.enable && siteConfig.banner.credit.enable;
 const hasBannerLink = !!siteConfig.banner.credit.url;
@@ -41,7 +69,7 @@ const mainPanelTop = siteConfig.banner.enable
 	: "5.5rem";
 ---
 
-<Layout title={title} banner={banner} description={description} lang={lang} setOGTypeArticle={setOGTypeArticle}>
+<Layout title={title} banner={banner} backgroundImage={backgroundImage} description={description} lang={lang} setOGTypeArticle={setOGTypeArticle}>
 
 <!-- Navbar -->
 <slot slot="head" name="head"></slot>
@@ -84,6 +112,7 @@ const mainPanelTop = siteConfig.banner.enable
 
             <main id="swup-container" class="transition-swup-fade col-span-2 lg:col-span-1 overflow-hidden">
                 <div id="content-wrapper" class="onload-animation">
+                    <div data-page-bg={resolvedBgData} class="hidden" aria-hidden="true"></div>
                     <!-- the overflow-hidden here prevent long text break the layout-->
                     <!-- make id different from windows.swup global property -->
                     <slot></slot>

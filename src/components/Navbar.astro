@@ -31,9 +31,60 @@ let links: NavBarLink[] = navBarConfig.links.map(
                 {siteConfig.title}
             </div>
         </a>
-        <div class="hidden md:flex">
+        <div class="hidden md:flex items-center">
             {links.map((l) => {
-                return <a aria-label={l.name} href={l.external ? l.url : url(l.url)} target={l.external ? "_blank" : null}
+                const hasChildren = Boolean(l.children && l.children.length > 0);
+                if (hasChildren) {
+                    const hasParentUrl = Boolean(l.url && l.url.trim() !== "");
+                    return (
+                        <div class="nav-dropdown relative group">
+                            {hasParentUrl ? (
+                                <a
+                                    aria-label={l.name}
+                                    aria-haspopup="true"
+                                    aria-expanded="false"
+                                    href={l.external ? l.url : url(l.url || "/")}
+                                    target={l.external ? "_blank" : null}
+                                    class="nav-dropdown-trigger btn-plain scale-animation rounded-lg h-11 font-bold px-5 active:scale-95"
+                                >
+                                    <div class="flex items-center gap-1">
+                                        <span>{l.name}</span>
+                                        <Icon name="material-symbols:keyboard-arrow-down-rounded" class="nav-dropdown-chevron text-[1.25rem] transition-transform duration-200 group-hover:rotate-180" />
+                                    </div>
+                                </a>
+                            ) : (
+                                <button
+                                    type="button"
+                                    aria-label={l.name}
+                                    aria-haspopup="true"
+                                    aria-expanded="false"
+                                    class="nav-dropdown-trigger btn-plain scale-animation rounded-lg h-11 font-bold px-5 active:scale-95"
+                                >
+                                    <div class="flex items-center gap-1">
+                                        <span>{l.name}</span>
+                                        <Icon name="material-symbols:keyboard-arrow-down-rounded" class="nav-dropdown-chevron text-[1.25rem] transition-transform duration-200 group-hover:rotate-180" />
+                                    </div>
+                                </button>
+                            )}
+                            <div class="nav-dropdown-menu absolute left-0 top-full pt-2 min-w-[11.5rem] z-50 transition-all duration-150 opacity-0 -translate-y-1 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:pointer-events-auto">
+                                <div class="rounded-[var(--radius-large)] bg-[var(--float-panel-bg)] shadow-xl dark:shadow-none border border-black/5 dark:border-white/10 p-1.5 flex flex-col gap-0.5">
+                                    {l.children?.map((child) => (
+                                        <a
+                                            href={child.external ? child.url : url(child.url)}
+                                            target={child.external ? "_blank" : null}
+                                            class="nav-dropdown-item group/item flex items-center justify-between px-3.5 py-2 rounded-lg text-sm font-bold text-black/75 dark:text-white/75 hover:bg-[var(--btn-plain-bg-hover)] hover:text-[var(--primary)] active:bg-[var(--btn-plain-bg-active)] transition"
+                                        >
+                                            <span>{child.name}</span>
+                                            <Icon name="material-symbols:chevron-right-rounded" class="text-[1.1rem] text-[var(--primary)] opacity-60 group-hover/item:opacity-100 group-hover/item:translate-x-0.5 transition" />
+                                        </a>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    );
+                }
+
+                return <a aria-label={l.name} href={l.external ? (l.url || "#") : url(l.url || "/")} target={l.external ? "_blank" : null}
                           class="btn-plain scale-animation rounded-lg h-11 font-bold px-5 active:scale-95"
                 >
                     <div class="flex items-center">
@@ -99,10 +150,72 @@ function loadButtonScript() {
             }
         };
     }
+
+    const dropdowns = Array.from(document.querySelectorAll(".nav-dropdown"));
+    const closeAllDropdowns = (except?: Element | null) => {
+        for (const dropdown of dropdowns) {
+            if (except && dropdown === except) continue;
+            dropdown.classList.remove("is-open");
+            const trigger = dropdown.querySelector(".nav-dropdown-trigger");
+            trigger?.setAttribute("aria-expanded", "false");
+        }
+    };
+
+    for (const dropdown of dropdowns) {
+        const trigger = dropdown.querySelector(".nav-dropdown-trigger");
+        if (trigger && trigger.tagName === "BUTTON") {
+            trigger.addEventListener("click", (event) => {
+                event.stopPropagation();
+                const isOpen = dropdown.classList.contains("is-open");
+                closeAllDropdowns(dropdown);
+                dropdown.classList.toggle("is-open", !isOpen);
+                trigger.setAttribute("aria-expanded", String(!isOpen));
+            });
+        }
+
+        const items = dropdown.querySelectorAll(".nav-dropdown-item");
+        for (const item of items) {
+            item.addEventListener("click", () => {
+                closeAllDropdowns();
+                if (document.activeElement instanceof HTMLElement) {
+                    document.activeElement.blur();
+                }
+            });
+        }
+    }
+
+    document.addEventListener("click", (event) => {
+        const target = event.target;
+        if (!(target instanceof Node)) return;
+        const insideDropdown = dropdowns.some((dropdown) => dropdown.contains(target));
+        if (!insideDropdown) {
+            closeAllDropdowns();
+        }
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            closeAllDropdowns();
+            if (document.activeElement instanceof HTMLElement) {
+                document.activeElement.blur();
+            }
+        }
+    });
 }
 
 loadButtonScript();
 </script>
+
+<style>
+    .nav-dropdown.is-open .nav-dropdown-menu {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+    .nav-dropdown.is-open .nav-dropdown-chevron {
+        transform: rotate(180deg);
+    }
+</style>
 
 {import.meta.env.PROD && <script is:inline define:vars={{scriptUrl: url('/pagefind/pagefind.js')}}>
 async function loadPagefind() {

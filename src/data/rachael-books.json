@@ -1,0 +1,20 @@
+{
+	"backgroundImage": "",
+	"books": [
+		{
+			"title": "Sample Book Title (Replace in Admin)",
+			"cover": "",
+			"description": "Add Rachael's book description, cover image, and up to 3 reading or purchase links from the /admin Books Catalog.",
+			"links": [
+				{
+					"platformLabel": "Read on Kindle",
+					"url": "https://www.amazon.com/"
+				},
+				{
+					"platformLabel": "Read on Inkitt",
+					"url": "https://www.inkitt.com/"
+				}
+			]
+		}
+	]
+}

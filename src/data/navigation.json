@@ -1,8 +1,49 @@
 {
-  "links": [
-    { "name": "Home", "url": "/", "external": false },
-    { "name": "Books", "url": "/books/", "external": false },
-    { "name": "Archive", "url": "/archive/", "external": false },
-    { "name": "About", "url": "/about/", "external": false }
-  ]
+	"links": [
+		{
+			"name": "Home",
+			"url": "/",
+			"external": false
+		},
+		{
+			"name": "Rachael",
+			"url": "",
+			"external": false,
+			"children": [
+				{
+					"name": "Books",
+					"url": "/rachael/books/"
+				},
+				{
+					"name": "Details",
+					"url": "/rachael/details/"
+				}
+			]
+		},
+		{
+			"name": "Terry",
+			"url": "",
+			"external": false,
+			"children": [
+				{
+					"name": "Books",
+					"url": "/terry/books/"
+				},
+				{
+					"name": "Details",
+					"url": "/terry/details/"
+				}
+			]
+		},
+		{
+			"name": "Kids",
+			"url": "/kids/",
+			"external": false
+		},
+		{
+			"name": "About",
+			"url": "/about/",
+			"external": false
+		}
+	]
 }

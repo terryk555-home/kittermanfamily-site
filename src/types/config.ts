@@ -50,14 +50,38 @@ export enum LinkPreset {
 	About = 2,
 }
 
-export type NavBarLink = {
+export type NavBarChildLink = {
 	name: string;
 	url: string;
 	external?: boolean;
 };
 
+export type NavBarLink = {
+	name: string;
+	url?: string;
+	external?: boolean;
+	children?: NavBarChildLink[];
+};
+
 export type NavBarConfig = {
 	links: (NavBarLink | LinkPreset)[];
+};
+
+export type BookLink = {
+	platformLabel: string;
+	url: string;
+};
+
+export type BookItem = {
+	title: string;
+	cover: string;
+	description: string;
+	links?: BookLink[];
+};
+
+export type BooksData = {
+	backgroundImage?: string;
+	books: BookItem[];
 };
 
 export type ProfileConfig = {

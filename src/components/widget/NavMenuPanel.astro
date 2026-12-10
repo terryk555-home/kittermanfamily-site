@@ -9,24 +9,97 @@ interface Props {
 
 const links = Astro.props.links;
 ---
-<div id="nav-menu-panel" class:list={["float-panel float-panel-closed absolute transition-all fixed right-4 px-2 py-2"]}>
-    {links.map((link) => (
-        <a href={link.external ? link.url : url(link.url)} class="group flex justify-between items-center py-2 pl-3 pr-1 rounded-lg gap-8
-            hover:bg-[var(--btn-plain-bg-hover)] active:bg-[var(--btn-plain-bg-active)] transition
-        "
-           target={link.external ? "_blank" : null}
-        >
-            <div class="transition text-black/75 dark:text-white/75 font-bold group-hover:text-[var(--primary)] group-active:text-[var(--primary)]">
-                {link.name}
-            </div>
-            {!link.external && <Icon name="material-symbols:chevron-right-rounded"
-                  class="transition text-[1.25rem] text-[var(--primary)]"
+<div id="nav-menu-panel" class:list={["float-panel float-panel-closed absolute transition-all fixed right-4 px-2 py-2 min-w-[13.5rem]"]}>
+    {links.map((link) => {
+        const hasChildren = Boolean(link.children && link.children.length > 0);
+        if (hasChildren) {
+            return (
+                <div class="mobile-nav-group">
+                    <button
+                        type="button"
+                        class="mobile-nav-toggle group w-full flex justify-between items-center py-2 pl-3 pr-1 rounded-lg gap-8 hover:bg-[var(--btn-plain-bg-hover)] active:bg-[var(--btn-plain-bg-active)] transition"
+                        aria-expanded="false"
+                    >
+                        <div class="transition text-black/75 dark:text-white/75 font-bold group-hover:text-[var(--primary)] group-active:text-[var(--primary)]">
+                            {link.name}
+                        </div>
+                        <Icon name="material-symbols:keyboard-arrow-down-rounded"
+                              class="mobile-nav-chevron transition-transform duration-200 text-[1.25rem] text-[var(--primary)]"
+                        />
+                    </button>
+                    <div class="mobile-nav-submenu hidden flex-col pl-3 ml-2 border-l-2 border-black/10 dark:border-white/10 mt-0.5 mb-1 space-y-0.5">
+                        {link.children?.map((child) => (
+                            <a href={child.external ? child.url : url(child.url)}
+                               class="mobile-nav-link group flex justify-between items-center py-2 pl-3 pr-1 rounded-lg gap-6 hover:bg-[var(--btn-plain-bg-hover)] active:bg-[var(--btn-plain-bg-active)] transition"
+                               target={child.external ? "_blank" : null}
+                            >
+                                <div class="transition text-sm text-black/75 dark:text-white/75 font-semibold group-hover:text-[var(--primary)] group-active:text-[var(--primary)]">
+                                    {child.name}
+                                </div>
+                                {!child.external && <Icon name="material-symbols:chevron-right-rounded"
+                                      class="transition text-[1.15rem] text-[var(--primary)]"
+                                />}
+                                {child.external && <Icon name="fa6-solid:arrow-up-right-from-square"
+                                      class="transition text-[0.75rem] text-black/25 dark:text-white/25 -translate-x-1"
+                                />}
+                            </a>
+                        ))}
+                    </div>
+                </div>
+            );
+        }
+
+        return (
+            <a href={link.external ? (link.url || "#") : url(link.url || "/")} class="mobile-nav-link group flex justify-between items-center py-2 pl-3 pr-1 rounded-lg gap-8
+                hover:bg-[var(--btn-plain-bg-hover)] active:bg-[var(--btn-plain-bg-active)] transition
+            "
+               target={link.external ? "_blank" : null}
             >
-            </Icon>}
-            {link.external && <Icon name="fa6-solid:arrow-up-right-from-square"
-                  class="transition text-[0.75rem] text-black/25 dark:text-white/25 -translate-x-1"
-            >
-            </Icon>}
-        </a>
-    ))}
+                <div class="transition text-black/75 dark:text-white/75 font-bold group-hover:text-[var(--primary)] group-active:text-[var(--primary)]">
+                    {link.name}
+                </div>
+                {!link.external && <Icon name="material-symbols:chevron-right-rounded"
+                      class="transition text-[1.25rem] text-[var(--primary)]"
+                >
+                </Icon>}
+                {link.external && <Icon name="fa6-solid:arrow-up-right-from-square"
+                      class="transition text-[0.75rem] text-black/25 dark:text-white/25 -translate-x-1"
+                >
+                </Icon>}
+            </a>
+        );
+    })}
 </div>
+
+<script>
+    function initMobileNavDropdowns() {
+        const panel = document.getElementById("nav-menu-panel");
+        if (!panel) return;
+
+        const toggles = panel.querySelectorAll(".mobile-nav-toggle");
+        for (const toggle of toggles) {
+            toggle.addEventListener("click", (event) => {
+                event.stopPropagation();
+                const group = toggle.closest(".mobile-nav-group");
+                const submenu = group?.querySelector(".mobile-nav-submenu");
+                const chevron = toggle.querySelector(".mobile-nav-chevron");
+                if (!submenu) return;
+
+                const isExpanded = toggle.getAttribute("aria-expanded") === "true";
+                toggle.setAttribute("aria-expanded", String(!isExpanded));
+                submenu.classList.toggle("hidden", isExpanded);
+                submenu.classList.toggle("flex", !isExpanded);
+                chevron?.classList.toggle("rotate-180", !isExpanded);
+            });
+        }
+
+        const navLinks = panel.querySelectorAll(".mobile-nav-link");
+        for (const navLink of navLinks) {
+            navLink.addEventListener("click", () => {
+                panel.classList.add("float-panel-closed");
+            });
+        }
+    }
+
+    initMobileNavDropdowns();
+</script>

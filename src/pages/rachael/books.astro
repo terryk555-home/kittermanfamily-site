@@ -1,0 +1,20 @@
+---
+import BooksGrid from "@components/BooksGrid.astro";
+import rachaelBooks from "@/data/rachael-books.json";
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import type { BooksData } from "@/types/config";
+
+const data = rachaelBooks as BooksData;
+const backgroundImage = data.backgroundImage?.trim() || undefined;
+---
+<MainGridLayout
+	title="Rachael's Books"
+	description="Books and stories by Rachael Kitterman"
+	backgroundImage={backgroundImage}
+>
+	<BooksGrid
+		title="Rachael's Books"
+		subtitle="Stories and publications by Rachael Kitterman."
+		books={data.books || []}
+	/>
+</MainGridLayout>
