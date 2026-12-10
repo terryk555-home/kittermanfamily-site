@@ -46,8 +46,8 @@ export const navBarConfig: NavBarConfig = {
 
 export const profileConfig: ProfileConfig = {
 	avatar: "assets/images/demo-avatar.png", // Relative to the /src directory. Relative to the /public directory if it starts with '/'
-	name: "Lorem Ipsum",
-	bio: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+	name: "Kitterman Family",
+	bio: "Personal website for the Kitterman family: Terry Kitterman, Rachael Kitterman, Ashley Ivie, Lashaun Ivie, Aurora Kitterman, Emma Kitterman, Timmy Kitterman.",
 	links: [
 		{
 			name: "Twitter",
