@@ -7,8 +7,9 @@ category: Terry's Blog
 tags:
   - Terry
   - Christmas 2026
-author: Terry
 draft: false
+pinned: true
+author: Terry
 ---
 
 Merry Christmas everyone
