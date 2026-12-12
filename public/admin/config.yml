@@ -21,13 +21,40 @@ collections:
       - { label: "Cover Image", name: "image", widget: "image", required: false }
       - { label: "Category", name: "category", widget: "string", default: "Family Happenings", required: false }
       - { label: "Tags", name: "tags", widget: "list", default: ["Family"], required: false }
-      - label: "Author Blog"
-        name: "author"
-        widget: "select"
-        required: false
-        options:
-          - "Rachael"
-          - "Terry"
+      - { label: "Draft", name: "draft", widget: "boolean", default: false }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "rachael-blog"
+    label: "Rachael's Blog"
+    folder: "src/content/posts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    filter: { field: "author", value: "Rachael" }
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Published Date", name: "published", widget: "datetime", format: "YYYY-MM-DD" }
+      - { label: "Description", name: "description", widget: "text", required: false }
+      - { label: "Cover Image", name: "image", widget: "image", required: false }
+      - { label: "Category", name: "category", widget: "string", default: "Rachael's Blog", required: false }
+      - { label: "Tags", name: "tags", widget: "list", default: ["Rachael"], required: false }
+      - { label: "Author", name: "author", widget: "hidden", default: "Rachael" }
+      - { label: "Draft", name: "draft", widget: "boolean", default: false }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "terry-blog"
+    label: "Terry's Blog"
+    folder: "src/content/posts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    filter: { field: "author", value: "Terry" }
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Published Date", name: "published", widget: "datetime", format: "YYYY-MM-DD" }
+      - { label: "Description", name: "description", widget: "text", required: false }
+      - { label: "Cover Image", name: "image", widget: "image", required: false }
+      - { label: "Category", name: "category", widget: "string", default: "Terry's Blog", required: false }
+      - { label: "Tags", name: "tags", widget: "list", default: ["Terry"], required: false }
+      - { label: "Author", name: "author", widget: "hidden", default: "Terry" }
       - { label: "Draft", name: "draft", widget: "boolean", default: false }
       - { label: "Body", name: "body", widget: "markdown" }
 
