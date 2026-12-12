@@ -21,6 +21,13 @@ collections:
       - { label: "Cover Image", name: "image", widget: "image", required: false }
       - { label: "Category", name: "category", widget: "string", default: "Family Happenings", required: false }
       - { label: "Tags", name: "tags", widget: "list", default: ["Family"], required: false }
+      - label: "Author Blog"
+        name: "author"
+        widget: "select"
+        required: false
+        options:
+          - "Rachael"
+          - "Terry"
       - { label: "Draft", name: "draft", widget: "boolean", default: false }
       - { label: "Body", name: "body", widget: "markdown" }
 

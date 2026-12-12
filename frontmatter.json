@@ -52,6 +52,15 @@
           "type": "string"
         },
         {
+          "title": "author",
+          "name": "author",
+          "type": "choice",
+          "choices": [
+            "Rachael",
+            "Terry"
+          ]
+        },
+        {
           "title": "draft",
           "name": "draft",
           "type": "boolean"
