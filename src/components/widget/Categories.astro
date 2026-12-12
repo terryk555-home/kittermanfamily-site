@@ -1,16 +1,36 @@
 ---
+import { Icon } from "astro-icon/components";
+import rachaelBooks from "../../data/rachael-books.json";
+import terryBooks from "../../data/terry-books.json";
 import I18nKey from "../../i18n/i18nKey";
 import { i18n } from "../../i18n/translation";
-import { getCategoryList } from "../../utils/content-utils";
-import ButtonLink from "../control/ButtonLink.astro";
+import type { BooksData } from "../../types/config";
+import { url } from "../../utils/url-utils";
 import WidgetLayout from "./WidgetLayout.astro";
 
-const categories = await getCategoryList();
+const authorBookGroups = [
+	{
+		author: "Rachael",
+		categoryLabel: "Books by Rachael",
+		pageUrl: url("/rachael/books/"),
+		books: ((rachaelBooks as BooksData).books || []).filter((b) =>
+			Boolean(b?.title?.trim()),
+		),
+	},
+	{
+		author: "Terry",
+		categoryLabel: "Books by Terry",
+		pageUrl: url("/terry/books/"),
+		books: ((terryBooks as BooksData).books || []).filter((b) =>
+			Boolean(b?.title?.trim()),
+		),
+	},
+];
 
 const COLLAPSED_HEIGHT = "7.5rem";
 const COLLAPSE_THRESHOLD = 5;
 
-const isCollapsed = categories.length >= COLLAPSE_THRESHOLD;
+const isCollapsed = authorBookGroups.length >= COLLAPSE_THRESHOLD;
 
 interface Props {
 	class?: string;
@@ -23,13 +43,88 @@ const style = Astro.props.style;
 <WidgetLayout name={i18n(I18nKey.categories)} id="categories" isCollapsed={isCollapsed} collapsedHeight={COLLAPSED_HEIGHT}
                 class={className} style={style}
 >
-    {categories.map((c) =>
-        <ButtonLink
-            url={c.url}
-            badge={String(c.count)}
-            label={`View all posts in the ${c.name.trim()} category`}
-        >
-            {c.name.trim()}
-        </ButtonLink>
-    )}
+    <div class="flex flex-col gap-1">
+        {authorBookGroups.map((group) => {
+            const listId = `category-books-${group.author.toLowerCase()}`;
+            const hasBooks = group.books.length > 0;
+            return (
+                <div class="category-author-group flex flex-col">
+                    <div class="flex items-center gap-1">
+                        <a
+                            href={group.pageUrl}
+                            aria-label={`View all ${group.categoryLabel.toLowerCase()}`}
+                            class="flex-1 min-w-0 h-10 rounded-lg hover:bg-[var(--btn-plain-bg-hover)] active:bg-[var(--btn-plain-bg-active)] transition-all pl-2 hover:pl-3 pr-2 flex items-center justify-between text-neutral-700 hover:text-[var(--primary)] dark:text-neutral-300 dark:hover:text-[var(--primary)]"
+                        >
+                            <span class="overflow-hidden text-left whitespace-nowrap overflow-ellipsis">
+                                {group.categoryLabel}
+                            </span>
+                            <span class="transition px-2 h-7 ml-2 min-w-[2rem] rounded-lg text-sm font-bold
+                                text-[var(--btn-content)] dark:text-[var(--deep-text)]
+                                bg-[var(--btn-regular-bg)] dark:bg-[var(--primary)]
+                                flex items-center justify-center shrink-0">
+                                {group.books.length}
+                            </span>
+                        </a>
+                        {hasBooks && (
+                            <button
+                                type="button"
+                                class="category-author-toggle btn-plain rounded-lg h-10 w-8 shrink-0 flex items-center justify-center active:scale-90"
+                                aria-expanded="false"
+                                aria-controls={listId}
+                                aria-label={`Toggle ${group.categoryLabel.toLowerCase()} list`}
+                            >
+                                <Icon
+                                    name="material-symbols:keyboard-arrow-down-rounded"
+                                    class="category-author-chevron text-[1.25rem] transition-transform duration-200"
+                                />
+                            </button>
+                        )}
+                    </div>
+                    {hasBooks && (
+                        <ul
+                            id={listId}
+                            class="category-author-books hidden ml-3 pl-3 border-l border-black/10 dark:border-white/10 flex-col gap-0.5 mt-0.5 mb-1"
+                        >
+                            {group.books.map((book, index) => (
+                                <li>
+                                    <a
+                                        href={`${group.pageUrl}#book-${index}`}
+                                        title={`${book.title} by ${group.author}`}
+                                        class="block py-1 px-2 rounded-md text-sm text-neutral-600 dark:text-neutral-400 hover:bg-[var(--btn-plain-bg-hover)] hover:text-[var(--primary)] transition truncate"
+                                    >
+                                        {book.title}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </div>
+            );
+        })}
+    </div>
 </WidgetLayout>
+
+<script>
+    function initCategoryAuthorToggles() {
+        const container = document.getElementById("categories");
+        if (!container) return;
+
+        const toggles = container.querySelectorAll(".category-author-toggle");
+        for (const toggle of toggles) {
+            toggle.addEventListener("click", () => {
+                const group = toggle.closest(".category-author-group");
+                const list = group?.querySelector(".category-author-books");
+                const chevron = toggle.querySelector(".category-author-chevron");
+                if (!list) return;
+
+                const isExpanded = toggle.getAttribute("aria-expanded") === "true";
+                toggle.setAttribute("aria-expanded", String(!isExpanded));
+                list.classList.toggle("hidden", isExpanded);
+                list.classList.toggle("flex", !isExpanded);
+                chevron?.classList.toggle("rotate-180", !isExpanded);
+            });
+        }
+    }
+
+    initCategoryAuthorToggles();
+</script>

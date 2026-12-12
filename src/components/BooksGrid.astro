@@ -47,7 +47,8 @@ function resolveLinkUrl(rawUrl: string): { href: string; external: boolean } {
 
 				return (
 					<article
-						class="card-base p-5 md:p-6 flex flex-col sm:flex-row gap-6 onload-animation"
+						id={`book-${index}`}
+						class="card-base p-5 md:p-6 flex flex-col sm:flex-row gap-6 scroll-mt-24 onload-animation"
 						style={`animation-delay: calc(var(--content-delay) + ${(index + 1) * 50}ms);`}
 					>
 						<div class="w-40 sm:w-44 shrink-0 mx-auto sm:mx-0">
